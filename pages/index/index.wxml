@@ -1,0 +1,43 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- Hero区域 -->
+  <view class="hero">
+    <image class="hero-bg" src="../../assets/images/hero-bg.png" mode="aspectFill" />
+    <view class="hero-content">
+      <text class="hero-title">拍立得扫描宝</text>
+      <text class="hero-subtitle">一键扫描，珍藏每一刻</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="action-section">
+    <button class="action-btn camera-btn" bindtap="goToCamera">
+      <image class="action-icon" src="../../assets/icons/camera.png" />
+      <text class="action-text">拍照扫描</text>
+    </button>
+
+    <button class="action-btn gallery-btn" bindtap="goToGallery">
+      <image class="action-icon" src="../../assets/icons/gallery.png" />
+      <text class="action-text">相册选择</text>
+    </button>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="guide-section">
+    <text class="section-title">使用说明</text>
+    <view class="guide-list">
+      <view class="guide-item">
+        <view class="guide-num">1</view>
+        <text class="guide-text">拍照或从相册选择拍立得照片</text>
+      </view>
+      <view class="guide-item">
+        <view class="guide-num">2</view>
+        <text class="guide-text">AI自动识别边框并还原色彩</text>
+      </view>
+      <view class="guide-item">
+        <view class="guide-num">3</view>
+        <text class="guide-text">保存到手机相册</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,5 @@
+// pages/gallery/gallery.json
+{
+  "navigationBarTitleText": "相册选择",
+  "usingComponents": {}
+}

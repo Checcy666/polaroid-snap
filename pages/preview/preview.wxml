@@ -1,0 +1,119 @@
+<!-- pages/preview/preview.wxml -->
+<view class="preview-container">
+  <!-- 图片预览区域 -->
+  <view class="image-area">
+    <image
+      class="preview-image"
+      src="{{result.processedImageUrl}}"
+      mode="aspectFit"
+      show-menu-by-longpress
+    />
+    <!-- 边框标识 -->
+    <view class="border-tag" wx:if="{{result.borderType}}">
+      <text>{{borderTypeName}}</text>
+    </view>
+  </view>
+
+  <!-- 对比模式 -->
+  <view class="compare-section" wx:if="{{showCompare}}">
+    <view
+      class="compare-slider"
+      style="left: {{comparePosition}}%"
+      bindtouchmove="onCompareMove"
+    >
+      <view class="compare-line"></view>
+      <view class="compare-handle">
+        <view class="handle-arrow left">◀</view>
+        <view class="handle-arrow right">▶</view>
+      </view>
+    </view>
+    <image
+      class="compare-before"
+      src="{{result.originalImageUrl}}"
+      mode="aspectFit"
+      style="clip-path: inset(0 {{100 - comparePosition}}% 0 0)"
+    />
+    <image
+      class="compare-after"
+      src="{{result.processedImageUrl}}"
+      mode="aspectFit"
+    />
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <!-- 对比按钮 -->
+    <button class="action-item" bindtap="toggleCompare">
+      <image class="action-icon" src="../../assets/icons/compare.png" />
+      <text class="action-label">对比</text>
+    </button>
+
+    <!-- 滤镜按钮 -->
+    <button class="action-item" bindtap="showFilterPanel">
+      <image class="action-icon" src="../../assets/icons/filter.png" />
+      <text class="action-label">滤镜</text>
+    </button>
+
+    <!-- 保存按钮 -->
+    <button class="save-btn" bindtap="saveToAlbum">
+      <image class="btn-icon" src="../../assets/icons/save.png" />
+      <text>保存</text>
+    </button>
+
+    <!-- 分享按钮 -->
+    <button class="action-item" open-type="share">
+      <image class="action-icon" src="../../assets/icons/share.png" />
+      <text class="action-label">分享</text>
+    </button>
+  </view>
+
+  <!-- 滤镜面板 -->
+  <view class="filter-panel {{showFilter ? 'active' : ''}}">
+    <view class="filter-header">
+      <text class="filter-title">选择滤镜</text>
+      <text class="filter-close" bindtap="hideFilterPanel">✕</text>
+    </view>
+    <scroll-view class="filter-list" scroll-x>
+      <view
+        class="filter-item {{currentFilter === 'none' ? 'active' : ''}}"
+        data-filter="none"
+        bindtap="applyFilter"
+      >
+        <image class="filter-preview" src="{{result.processedImageUrl}}" mode="aspectFill" />
+        <text class="filter-name">原图</text>
+      </view>
+      <view
+        class="filter-item {{currentFilter === 'vintage' ? 'active' : ''}}"
+        data-filter="vintage"
+        bindtap="applyFilter"
+      >
+        <image class="filter-preview" src="{{result.processedImageUrl}}" mode="aspectFill" />
+        <text class="filter-name">复古</text>
+      </view>
+      <view
+        class="filter-item {{currentFilter === 'warm' ? 'active' : ''}}"
+        data-filter="warm"
+        bindtap="applyFilter"
+      >
+        <image class="filter-preview" src="{{result.processedImageUrl}}" mode="aspectFill" />
+        <text class="filter-name">暖色</text>
+      </view>
+      <view
+        class="filter-item {{currentFilter === 'cool' ? 'active' : ''}}"
+        data-filter="cool"
+        bindtap="applyFilter"
+      >
+        <image class="filter-preview" src="{{result.processedImageUrl}}" mode="aspectFill" />
+        <text class="filter-name">冷色</text>
+      </view>
+      <view
+        class="filter-item {{currentFilter === 'bw' ? 'active' : ''}}"
+        data-filter="bw"
+        bindtap="applyFilter"
+      >
+        <image class="filter-preview" src="{{result.processedImageUrl}}" mode="aspectFill" />
+        <text class="filter-name">黑白</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

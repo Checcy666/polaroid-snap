@@ -1,0 +1,5 @@
+// pages/mine/mine.json
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {}
+}

@@ -1,0 +1,146 @@
+/* pages/camera/camera.wxss */
+.camera-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+}
+
+.camera-view {
+  width: 100%;
+  height: calc(100vh - 280rpx);
+}
+
+.camera-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  height: 450rpx;
+  border: 2rpx dashed rgba(255, 255, 255, 0.6);
+  border-radius: 16rpx;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  border-color: #fff;
+  border-style: solid;
+}
+
+.top-left {
+  top: -2rpx;
+  left: -2rpx;
+  border-width: 6rpx 0 0 6rpx;
+}
+
+.top-right {
+  top: -2rpx;
+  right: -2rpx;
+  border-width: 6rpx 6rpx 0 0;
+}
+
+.bottom-left {
+  bottom: -2rpx;
+  left: -2rpx;
+  border-width: 0 0 6rpx 6rpx;
+}
+
+.bottom-right {
+  bottom: -2rpx;
+  right: -2rpx;
+  border-width: 0 6rpx 6rpx 0;
+}
+
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40rpx 60rpx 60rpx;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.control-tip {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 26rpx;
+  margin-bottom: 40rpx;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.album-btn, .switch-btn {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.control-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.capture-btn {
+  width: 140rpx;
+  height: 140rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 6rpx solid #fff;
+}
+
+.capture-inner {
+  width: 100rpx;
+  height: 100rpx;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 24rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #fff;
+  font-size: 28rpx;
+}

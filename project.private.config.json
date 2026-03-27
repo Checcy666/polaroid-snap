@@ -1,0 +1,7 @@
+{
+  "description": "拍立得扫描宝小程序私有配置",
+  "setting": {
+    "bundle": false,
+    "userConfirmedBundleSwitch": false
+  }
+}

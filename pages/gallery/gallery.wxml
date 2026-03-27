@@ -1,0 +1,27 @@
+<!-- pages/gallery/gallery.wxml -->
+<view class="gallery-container">
+  <view class="gallery-tip">选择一张拍立得照片</view>
+
+  <scroll-view class="gallery-grid" scroll-y>
+    <view
+      wx:for="{{images}}"
+      wx:key="index"
+      class="gallery-item {{selectedIndex === index ? 'selected' : ''}}"
+      data-index="{{index}}"
+      bindtap="selectImage"
+    >
+      <image
+        src="{{item}}"
+        mode="aspectFill"
+        class="gallery-image"
+      />
+      <view class="selected-check" wx:if="{{selectedIndex === index}}">✓</view>
+    </view>
+  </scroll-view>
+
+  <view class="gallery-footer">
+    <button class="confirm-btn" bindtap="confirmSelect" disabled="{{selectedIndex === null}}">
+      开始处理
+    </button>
+  </view>
+</view>

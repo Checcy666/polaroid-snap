@@ -1,0 +1,7 @@
+// pages/camera/camera.json
+{
+  "navigationBarTitleText": "拍照扫描",
+  "navigationBarBackgroundColor": "#000000",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {}
+}

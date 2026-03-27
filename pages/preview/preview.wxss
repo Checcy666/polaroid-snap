@@ -1,0 +1,194 @@
+/* pages/preview/preview.wxss */
+.preview-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.border-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 对比模式 */
+.compare-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 200rpx;
+}
+
+.compare-before, .compare-after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.compare-slider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4rpx;
+  background: #fff;
+  z-index: 10;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 80rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.handle-arrow {
+  font-size: 20rpx;
+  color: #333;
+}
+
+/* 操作栏 */
+.action-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: #252525;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding: 10rpx;
+}
+
+.action-item::after {
+  border: none;
+}
+
+.action-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.action-label {
+  color: #999;
+  font-size: 22rpx;
+}
+
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 20rpx 48rpx;
+  font-size: 28rpx;
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.btn-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+}
+
+/* 滤镜面板 */
+.filter-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -400rpx;
+  background: #252525;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx;
+  transition: bottom 0.3s ease;
+}
+
+.filter-panel.active {
+  bottom: 0;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.filter-title {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.filter-close {
+  color: #999;
+  font-size: 40rpx;
+  padding: 10rpx;
+}
+
+.filter-list {
+  display: flex;
+  white-space: nowrap;
+}
+
+.filter-item {
+  display: inline-block;
+  width: 160rpx;
+  margin-right: 24rpx;
+  text-align: center;
+}
+
+.filter-item.active .filter-name {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.filter-preview {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.filter-name {
+  color: #999;
+  font-size: 24rpx;
+}
